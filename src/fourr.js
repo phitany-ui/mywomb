@@ -175,7 +175,7 @@ if (!canPin()) {
       let v = viewAt(state.s);
       if (state.enter < 1) v = mix(ARRIVE, v, smooth(state.enter));
       if (state.exit > 0) v = { ...v, zoom: v.zoom * (1 - 0.08 * smooth(state.exit)) };
-      if (narrow.matches) { v.zoom = 1 + (v.zoom - 1) * 0.3; v.x = 0; v.fx *= 0.3; v.fy *= 0.3; } // gentler close-ups on phones
+      if (narrow.matches) { v.zoom = 1 + (v.zoom - 1) * 0.6; v.x = 0; v.fx *= 0.5; v.fy *= 0.5; } // gentler close-ups on phones
       logo.set({ ...v, y: 0 });
       logo.focus = { x: v.fx, y: v.fy };
       canvas.style.setProperty('--fade', String(Math.min(state.enter * 1.4, 1) * (1 - 0.6 * state.exit)));
