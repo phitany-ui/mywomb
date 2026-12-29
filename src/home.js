@@ -10,17 +10,17 @@ const back = photos.slice(0, -1);
 const titleLines = document.querySelectorAll('.home-title-line');
 
 if (!calm) {
+  // Sad to smiling: the small woman at the back appears first, the main photo last
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   tl.from('.site-header > *', { y: -16, opacity: 0, duration: 1, stagger: 0.08 }, 0)
-    .from(front, { yPercent: 8, opacity: 0, duration: 1.6 }, 0.1)
-    .from('.home-glow', { scale: 0.4, opacity: 0, duration: 2 }, 0.3)
-    // the other women step out from behind her, nearest first
-    .from(back.slice().reverse(), { xPercent: -28, opacity: 0, duration: 1.4, stagger: 0.14 }, 0.45)
-    .from('.home-band', { opacity: 0, duration: 1.4 }, 0.6)
-    .from(titleLines, { yPercent: 70, opacity: 0, filter: 'blur(12px)', duration: 1.4, stagger: 0.12 }, 0.8)
-    .from('.home-rule', { scaleX: 0, transformOrigin: 'left center', duration: 1.6 }, 1.1)
-    .from('.home-services a', { y: 12, opacity: 0, duration: 0.9, stagger: 0.07 }, 1.3)
-    .from('.home-intro > *', { y: 16, opacity: 0, duration: 1, stagger: 0.12 }, 1.2);
+    .from(back, { x: 40, yPercent: 4, opacity: 0, duration: 1.4, stagger: 0.32 }, 0.15)
+    .from(front, { yPercent: 6, opacity: 0, duration: 1.7 }, 1.0)
+    .from('.home-glow', { scale: 0.4, opacity: 0, duration: 2 }, 1.1)
+    .from('.home-band', { opacity: 0, duration: 1.2 }, 0.1)
+    .from(titleLines, { yPercent: 70, opacity: 0, filter: 'blur(12px)', duration: 1.4, stagger: 0.12 }, 1.5)
+    .from('.home-rule', { scaleX: 0, transformOrigin: 'left center', duration: 1.6 }, 1.8)
+    .from('.home-services a', { y: 12, opacity: 0, duration: 0.9, stagger: 0.07 }, 2.0)
+    .from('.home-intro > *', { y: 16, opacity: 0, duration: 1, stagger: 0.12 }, 1.9);
 
   // Gentle depth: the photo stack follows the pointer on devices that have one
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
