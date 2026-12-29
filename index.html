@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>My Womb Maternity Care · Restoring Womenhood</title>
+  <meta name="description" content="Forty days of Kerala Prasavaraksha and modern postpartum care at home in Kochi, so a new mother can recover, rejuvenate, regain and recoup.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="My Womb Maternity Care · Restoring Womenhood">
+  <meta property="og:description" content="Kerala Prasavaraksha and modern postpartum care for mother and newborn, at home.">
+  <link rel="icon" type="image/png" href="./img/icon-512.png">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body class="min-h-svh overflow-x-clip">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header (shared with the 4R page) -->
+  <header class="site-header" data-variant="home">
+    <a href="./index.html" class="site-logo" aria-label="My Womb, home">
+      <img src="./img/logo.png" alt="" width="172" height="80">
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./index.html" class="nav-link nav-item max-sm:hidden" aria-current="page">Home</a>
+      <button type="button" class="nav-link nav-item group max-sm:hidden" popovertarget="packages-menu" aria-haspopup="true">
+        Our Packages
+        <img src="./icons/chevron-gold.svg" alt="" width="20" height="20" class="size-5 transition-transform duration-300 group-aria-expanded:rotate-180">
+      </button>
+      <a href="https://wa.me/917356883399" class="nav-link nav-item max-sm:hidden" target="_blank" rel="noopener">
+        WhatsApp
+        <img src="./icons/whatsapp-gold.svg" alt="" width="20" height="20" class="size-5 p-[0.625px]">
+      </a>
+      <button type="button" class="nav-link nav-item" data-menu-open aria-haspopup="dialog">
+        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+        Menu
+      </button>
+    </nav>
+  </header>
+
+  <div id="packages-menu" popover class="packages-popover">
+    <ul>
+      <li><a href="./wireframe/packages.html">Postpartum packages</a></li>
+      <li><a href="./wireframe/post-abortion-care.html">Post-abortion care</a></li>
+      <li><a href="./wireframe/kits.html">Kits and newborn accessories</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="home" aria-labelledby="home-title">
+      <!-- Photo stack, glow and gold band: the 1640 × 1000 Figma frame, scaled -->
+      <div class="home-frame" aria-hidden="true">
+        <div class="home-band"></div>
+        <picture class="home-photo is-flipped left-[calc(var(--k)*936)] top-[calc(var(--k)*460)] w-[calc(var(--k)*420)] h-[calc(var(--k)*630)] opacity-60" data-depth="4">
+          <img src="./img/home-woman-4.webp" alt="" width="420" height="630" decoding="async">
+        </picture>
+        <picture class="home-photo left-[calc(var(--k)*765)] top-[calc(var(--k)*382)] w-[calc(var(--k)*467)] h-[calc(var(--k)*701)] opacity-70" data-depth="3">
+          <img src="./img/home-woman-3.webp" alt="" width="467" height="701" decoding="async">
+        </picture>
+        <picture class="home-photo left-[calc(var(--k)*536)] top-[calc(var(--k)*321)] w-[calc(var(--k)*549)] h-[calc(var(--k)*824)] opacity-80" data-depth="2">
+          <img src="./img/home-woman-2.webp" alt="" width="549" height="824" decoding="async">
+        </picture>
+        <div class="home-glow absolute left-[calc(var(--k)*553)] top-[calc(var(--k)*68)] size-[calc(var(--k)*375)]">
+          <img src="./icons/home-ellipse.svg" alt="" class="absolute inset-[-53.33%] block size-[206.67%] max-w-none">
+        </div>
+        <picture class="home-photo left-[calc(var(--k)*136)] top-0 w-[calc(var(--k)*815)] h-[calc(var(--k)*1222)]" data-depth="1">
+          <img src="./img/home-woman-1.webp" alt="" width="815" height="1222" fetchpriority="high">
+        </picture>
+      </div>
+
+      <!-- Copy: placed on the frame on wide screens, stacked below the photos on narrow ones -->
+      <div class="home-copy">
+        <h1 id="home-title" class="home-title">
+          <span class="home-title-line">Restoring</span> <span class="home-title-line">Womenhood.</span>
+        </h1>
+
+        <div class="home-intro">
+          <p>Forty days of Kerala Prasavaraksha and modern postpartum care, so a new mother can recover, rejuvenate, regain and recoup.</p>
+          <a class="btn btn-outline" href="./4r-approach.html">
+            Discover the 4R journey
+            <img src="./icons/arrow-gold.svg" alt="" width="24" height="24">
+          </a>
+        </div>
+
+        <img src="./icons/line-hero.svg" alt="" class="home-rule" width="1400" height="1">
+
+        <nav class="home-services" aria-label="Our services">
+          <a href="./wireframe/packages.html">Postpartum care</a>
+          <a href="./wireframe/post-abortion-care.html">Post abortion care</a>
+          <a href="./wireframe/newborn-care.html">Newborn care</a>
+          <a href="./wireframe/kits.html">Newborn accessories</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-screen menu -->
+  <dialog class="menu-dialog" aria-label="Menu">
+    <div class="menu-inner">
+      <div class="menu-top">
+        <img src="./img/logo.png" alt="My Womb" width="172" height="80" class="h-14 w-auto stage:h-[clamp(56px,calc(var(--u)*80),80px)]">
+        <button type="button" class="nav-link nav-item" data-menu-close>
+          <span class="menu-lines is-close" aria-hidden="true"><span></span><span></span></span>
+          Close
+        </button>
+      </div>
+      <nav aria-label="Site" class="menu-links">
+        <a href="./index.html">Home</a>
+        <a href="./4r-approach.html">The 4R Approach</a>
+        <a href="./wireframe/packages.html">Packages</a>
+        <a href="./wireframe/newborn-care.html">Newborn Care</a>
+        <a href="./wireframe/about.html">About My Womb</a>
+        <a href="./wireframe/blog.html">Blog</a>
+        <a href="./wireframe/contact.html">Contact</a>
+      </nav>
+      <div class="menu-foot">
+        <a href="tel:+917356883399">+91 7356 88 33 99</a>
+        <a href="mailto:info@mywomb.in">info@mywomb.in</a>
+        <a href="https://wa.me/917356883399" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/home.js"></script>
+</body>
+</html>

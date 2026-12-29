@@ -1,0 +1,41 @@
+# Builds the design (Vite) at the site root and serves the wireframe at /wireframe/
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [design, wireframe]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: design, path: design }
+      - uses: actions/checkout@v4
+        with: { ref: wireframe, path: wireframe }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: design/package-lock.json }
+      - run: npm ci && npm run build
+        working-directory: design
+      - name: Add the wireframe under /wireframe
+        run: |
+          mkdir -p design/dist/wireframe
+          rsync -a --exclude .git --exclude .github wireframe/ design/dist/wireframe/
+          touch design/dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: design/dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
