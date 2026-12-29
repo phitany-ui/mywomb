@@ -1,6 +1,7 @@
 // 4R page: the journey section pins for one screen per R while the glass logo
-// turns to each stage's angle (as in the Figma frames) and zooms past a detail
-// of the mark between stages.
+// moves through a choreography: a gentle turn into Recover, one big spin into
+// Rejuvenate, a close-up of the baby for Regain (newborn care), and a calm,
+// straight view for Recoup. Then the CTA slides over the last slide.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initHeader, calm } from './common.js';
@@ -14,37 +15,36 @@ const tabs = gsap.utils.toArray('.r-tab');
 const canvas = journey.querySelector('.journey-canvas');
 const slot = journey.querySelector('.r-slot-shared');
 const last = panels.length - 1;
+const narrow = matchMedia('(max-width: 767px)');
 
-// Logo angles. turn/tilt in degrees; zoom 1 fills the slot;
-// fx/fy = point of the mark (model units, from its centre) brought to the middle.
+// Logo poses. turn/tilt in degrees (turn is not wrapped, so -330 means a further
+// 300° spin); zoom 1 fills the slot; fx/fy = point of the mark (model units from
+// its centre) brought to the middle of the slot; x = sideways shift in slot heights;
+// glow = pink behind the glass.
+const ARRIVE = { turn: 0, tilt: 4, zoom: 0.9, fx: 0, fy: 0, x: 0, glow: 0 }; // as it rises in from the intro
 const STAGES = [
-  { turn: -30, tilt: 8, zoom: 0.98, fx: 0, fy: 0, glow: 0 }, // Recover: turned left
-  { turn: 14, tilt: 6, zoom: 0.98, fx: 0, fy: 0, glow: 0.4 }, // Rejuvenate: almost front
-  { turn: 24, tilt: 20, zoom: 0.98, fx: 0, fy: 0, glow: 0.8 }, // Regain: tilted back
-  { turn: -78, tilt: 3, zoom: 0.98, fx: 0, fy: 0, glow: 1.2 }, // Recoup: side view
+  { turn: -30, tilt: 6, zoom: 1.03, fx: 0, fy: 0, x: 0, glow: 0.2 }, // Recover: 30° to the left, a touch closer
+  { turn: -330, tilt: 6, zoom: 0.96, fx: 0, fy: 0, x: 0, glow: 0.5 }, // Rejuvenate: spins a further 300°, ends 30° right, a touch further
+  { turn: -342, tilt: 12, zoom: 1.45, fx: -0.26, fy: -0.06, x: -0.3, glow: 0.8 }, // Regain: close on the baby, slid left to keep the services clear
+  { turn: -372, tilt: 9, zoom: 1, fx: 0, fy: 0, x: 0, glow: 1 }, // Recoup: straight on, slight perspective
 ];
-// Close-ups the camera passes through between stages
-const BETWEEN = [
-  { turn: -4, tilt: 16, zoom: 1.55, fx: -0.3, fy: -0.1, glow: 0.6 }, // the baby
-  { turn: 32, tilt: -10, zoom: 1.45, fx: 0, fy: 0.7, glow: 0.6 }, // the mother
-  { turn: -46, tilt: 18, zoom: 1.4, fx: -0.2, fy: -0.3, glow: 1 }, // the cradling arm
-];
-const ENTER = { turn: -150, tilt: 30, zoom: 0.55, fx: 0, fy: 0, glow: 0 };
-const EXIT = { turn: 60, tilt: -10, zoom: 2.4, fx: 0, fy: 0.2, glow: 1.6 };
+// extra tilt during each move (peaks halfway): a wobble on the big spin
+const WOBBLE = [0, -9, 0];
 
 const mix = (a, b, t) => {
   const o = {};
   for (const k in a) o[k] = a[k] + (b[k] - a[k]) * t;
   return o;
 };
-const smooth = (t) => t * t * (3 - 2 * t);
+const smooth = (t) => t * t * t * (t * (t * 6 - 15) + 10); // smootherstep
 
-// s runs 0 → 3 across the pinned scroll; halves pass through a close-up
+// s runs 0 → 3 across the stages
 function viewAt(s) {
   const i = Math.min(Math.floor(s), last - 1);
-  const f = s - i;
-  if (f <= 0.5) return mix(STAGES[i], BETWEEN[i], smooth(f * 2));
-  return mix(BETWEEN[i], STAGES[i + 1], smooth((f - 0.5) * 2));
+  const f = Math.min(Math.max(s - i, 0), 1);
+  const v = mix(STAGES[i], STAGES[i + 1], smooth(f));
+  v.tilt += WOBBLE[i] * Math.sin(Math.PI * f);
+  return v;
 }
 
 // ---------- Panels ----------
@@ -108,33 +108,44 @@ if (!canPin()) {
   journey.classList.add('is-pinned');
   show(0, true);
 
-  // state.s: 0 → 3 inside the pin; enter/exit fade the logo in and out around it
+  // state.s: 0 → 3 inside the pin; enter = arriving from the intro; exit = the CTA sliding over
   const state = { s: 0, target: 0, enter: 0, exit: 0 };
   let logo = null;
+  // the pin lasts one screen per move (×1.1), plus one more screen while the CTA slides over it
+  const STEP = 1.1, MOVES = last * STEP, TOTAL = MOVES + 1;
+  const stops = [...Array(last + 1).keys()].map((i) => (i * STEP) / TOTAL).concat(1);
 
   const pin = ScrollTrigger.create({
     trigger: journey,
     start: 'top top',
-    end: () => `+=${innerHeight * last * 1.1}`,
+    end: () => `+=${innerHeight * TOTAL}`,
     pin: true,
     anticipatePin: 1,
-    snap: { snapTo: 1 / last, duration: { min: 0.35, max: 0.9 }, delay: 0.08, ease: 'power2.inOut' },
-    onUpdate: (self) => (state.target = self.progress * last),
+    snap: { snapTo: stops, duration: { min: 0.35, max: 0.9 }, delay: 0.08, ease: 'power2.inOut' },
+    onUpdate: (self) => {
+      const screens = self.progress * TOTAL;
+      state.target = Math.min(screens / STEP, last);
+      state.exit = Math.max(0, screens - MOVES);
+    },
   });
+  journey.classList.add('has-overlay');
   ScrollTrigger.create({
     trigger: journey, start: 'top bottom', end: 'top top',
     onUpdate: (self) => (state.enter = self.progress),
   });
-  ScrollTrigger.create({
-    trigger: journey, start: () => pin.end, end: () => pin.end + innerHeight,
-    onUpdate: (self) => (state.exit = self.progress),
+
+  // the last slide recedes while the CTA slides over it
+  const frame = journey.querySelector('.journey-frame');
+  gsap.ticker.add(() => {
+    const e = smooth(state.exit);
+    gsap.set([frame, journey.querySelector('.r-tabs')], { y: -0.12 * innerHeight * e, opacity: 1 - 0.65 * e });
   });
 
   // Tabs jump to their stage inside the pin
   tabs.forEach((t, i) =>
     t.addEventListener('click', (e) => {
       e.preventDefault();
-      scrollTo({ top: pin.start + ((pin.end - pin.start) * i) / last, behavior: 'smooth' });
+      scrollTo({ top: pin.start + (pin.end - pin.start) * stops[i], behavior: 'smooth' });
     }),
   );
 
@@ -153,11 +164,12 @@ if (!canPin()) {
       state.s += (state.target - state.s) * (1 - Math.pow(0.88, gsap.ticker.deltaRatio(60)));
       if (Math.abs(state.target - state.s) < 1e-4) state.s = state.target;
       let v = viewAt(state.s);
-      if (state.enter < 1) v = mix(ENTER, v, smooth(state.enter));
-      if (state.exit > 0) v = mix(v, EXIT, smooth(state.exit));
-      logo.set({ ...v, x: 0, y: 0 });
+      if (state.enter < 1) v = mix(ARRIVE, v, smooth(state.enter));
+      if (state.exit > 0) v = { ...v, zoom: v.zoom * (1 - 0.08 * smooth(state.exit)) };
+      if (narrow.matches) { v.zoom = 1 + (v.zoom - 1) * 0.3; v.x = 0; v.fx *= 0.3; v.fy *= 0.3; } // gentler close-ups on phones
+      logo.set({ ...v, y: 0 });
       logo.focus = { x: v.fx, y: v.fy };
-      canvas.style.setProperty('--fade', String(Math.min(state.enter * 1.4, 1) * (1 - state.exit)));
+      canvas.style.setProperty('--fade', String(Math.min(state.enter * 1.4, 1) * (1 - 0.6 * state.exit)));
     });
     ScrollTrigger.addEventListener('refresh', () => logo.measure());
   });

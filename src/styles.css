@@ -321,8 +321,12 @@
     .journey.is-pinned .journey-canvas { opacity: var(--fade, 1); }
   }
 
-  /* Call to action */
-  .r-cta-section { @apply relative flex flex-col bg-linen text-black; }
+  /* Call to action: slides over the last 4R slide (the pin holds one extra screen for it) */
+  .r-cta-section { @apply relative z-10 flex flex-col bg-linen text-black; }
+  .journey.has-overlay + .r-cta-section, .pin-spacer:has(.journey.has-overlay) + .r-cta-section {
+    margin-top: -100svh;
+    box-shadow: 0 -40px 80px rgb(0 0 0 / .45);
+  }
   .r-cta-media { @apply relative order-2 aspect-[4/3] overflow-hidden; }
   /* image is cropped at the bottom (as in Figma), which also hides a corner mark */
   .r-cta-media img { @apply absolute inset-x-0 top-0 h-[112%] w-full object-cover object-[78%_0]; }
