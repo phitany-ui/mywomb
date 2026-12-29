@@ -80,7 +80,9 @@ const canPin = () => !calm && innerHeight >= 560;
 
 async function start3D() {
   try {
-    const { GlassLogo } = await import('./glass/glass-logo.js');
+    // v2 (default): physical glass built from the SVG. ?glass=v1 shows the first, ray-traced version
+    const v1 = new URLSearchParams(location.search).get('glass') === 'v1';
+    const { GlassLogo } = v1 ? await import('./glass/glass-logo.js') : await import('./glass/glass-physical.js');
     const logo = new GlassLogo(canvas, slot, new URL('./glass/distance.bin', document.baseURI).href);
     await logo.init();
     journey.classList.add('has-3d');

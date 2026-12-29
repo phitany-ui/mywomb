@@ -12,6 +12,7 @@ export default defineConfig({
       input: {
         home: resolve(import.meta.dirname, 'index.html'),
         fourR: resolve(import.meta.dirname, '4r-approach.html'),
+        compare: resolve(import.meta.dirname, 'compare.html'),
       },
     },
   },

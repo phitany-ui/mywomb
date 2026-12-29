@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glass logo: current vs new · My Womb</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body class="min-h-svh bg-black">
+  <main class="flex min-h-svh flex-col">
+    <header class="flex flex-wrap items-center justify-between gap-4 px-5 py-4 lg:px-10">
+      <h1 class="text-[18px] font-normal">Glass logo · <span class="text-gold">current</span> vs <span class="text-pink">new (from SVG)</span></h1>
+      <nav class="flex flex-wrap gap-2" aria-label="Stage">
+        <button class="stage-btn" data-stage="0" aria-pressed="true">Recover</button>
+        <button class="stage-btn" data-stage="1" aria-pressed="false">Rejuvenate</button>
+        <button class="stage-btn" data-stage="2" aria-pressed="false">Regain</button>
+        <button class="stage-btn" data-stage="3" aria-pressed="false">Recoup</button>
+      </nav>
+    </header>
+    <div class="grid flex-1 grid-cols-1 md:grid-cols-2">
+      <section class="compare-cell" aria-label="Current version">
+        <p class="compare-label">Current · ray-traced from the traced PNG</p>
+        <canvas class="absolute inset-0 size-full" data-v="1"></canvas>
+        <div class="compare-slot"></div>
+      </section>
+      <section class="compare-cell" aria-label="New version">
+        <p class="compare-label">New · physical glass from the SVG</p>
+        <canvas class="absolute inset-0 size-full" data-v="2"></canvas>
+        <div class="compare-slot"></div>
+      </section>
+    </div>
+  </main>
+  <style>
+    .stage-btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #b49a7299; color: #fff; font: inherit; cursor: pointer; }
+    .stage-btn[aria-pressed="true"] { background: #b49a72; color: #000; }
+    .compare-cell { position: relative; min-height: 80svh; overflow: hidden; border-top: 1px solid #ffffff1a;
+      background: radial-gradient(circle at 50% 55%, #68184466 0, #000 60%); }
+    .compare-cell + .compare-cell { border-left: 1px solid #ffffff1a; }
+    .compare-label { position: absolute; left: 20px; top: 16px; z-index: 2; font-size: 14px; color: #b49a72; }
+    .compare-slot { position: absolute; left: 50%; top: 12%; height: 80%; aspect-ratio: 549 / 914; translate: -50% 0; }
+  </style>
+  <script type="module" src="/src/compare.js"></script>
+</body>
+</html>
