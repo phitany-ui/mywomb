@@ -111,9 +111,17 @@ if (!canPin()) {
   // state.s: 0 → 3 inside the pin; enter = arriving from the intro; exit = the CTA sliding over
   const state = { s: 0, target: 0, enter: 0, exit: 0 };
   let logo = null;
-  // the pin lasts one screen per move (×1.1), plus one more screen while the CTA slides over it
-  const STEP = 1.1, MOVES = last * STEP, TOTAL = MOVES + 1;
-  const stops = [...Array(last + 1).keys()].map((i) => (i * STEP) / TOTAL).concat(1);
+  // Scroll length, in screens: each move gets its own distance (the 300° spin the most),
+  // Recoup holds for a moment, then the CTA slides over it
+  const MOVE = [2.2, 1.5, 1.5]; // Recover→Rejuvenate (spin), →Regain, →Recoup
+  const HOLD = 0.7, OVER = 1.6;
+  const at = [0]; MOVE.forEach((m) => at.push(at.at(-1) + m)); // where each stage sits
+  const TOTAL = at.at(-1) + HOLD + OVER;
+  const stops = at.map((a) => a / TOTAL).concat(1);
+  const toStage = (screens) => {
+    for (let i = 0; i < MOVE.length; i++) if (screens < at[i + 1]) return i + (screens - at[i]) / MOVE[i];
+    return last;
+  };
 
   const pin = ScrollTrigger.create({
     trigger: journey,
@@ -121,11 +129,12 @@ if (!canPin()) {
     end: () => `+=${innerHeight * TOTAL}`,
     pin: true,
     anticipatePin: 1,
-    snap: { snapTo: stops, duration: { min: 0.35, max: 0.9 }, delay: 0.08, ease: 'power2.inOut' },
+    // settle on the nearest stage; momentum never carries past one
+    snap: { snapTo: stops, inertia: false, duration: { min: 0.6, max: 1.4 }, delay: 0.12, ease: 'power3.inOut' },
     onUpdate: (self) => {
       const screens = self.progress * TOTAL;
-      state.target = Math.min(screens / STEP, last);
-      state.exit = Math.max(0, screens - MOVES);
+      state.target = toStage(screens);
+      state.exit = Math.min(Math.max((screens - at.at(-1) - HOLD) / OVER, 0), 1);
     },
   });
   journey.classList.add('has-overlay');
@@ -161,7 +170,7 @@ if (!canPin()) {
     new IntersectionObserver(([e]) => (e.isIntersecting ? logo.start() : logo.stop()), { rootMargin: '25% 0px' }).observe(journey);
     gsap.ticker.add(() => {
       // frame-rate independent easing toward the scroll position
-      state.s += (state.target - state.s) * (1 - Math.pow(0.88, gsap.ticker.deltaRatio(60)));
+      state.s += (state.target - state.s) * (1 - Math.pow(0.94, gsap.ticker.deltaRatio(60))); // ~1 s to catch up
       if (Math.abs(state.target - state.s) < 1e-4) state.s = state.target;
       let v = viewAt(state.s);
       if (state.enter < 1) v = mix(ARRIVE, v, smooth(state.enter));
