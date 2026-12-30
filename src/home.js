@@ -19,7 +19,7 @@ if (!calm) {
     .from('.home-band', { opacity: 0, duration: 1.2 }, 0.1)
     .from(titleLines, { yPercent: 70, opacity: 0, filter: 'blur(12px)', duration: 1.4, stagger: 0.12 }, 1.5)
     .from('.home-rule', { scaleX: 0, transformOrigin: 'left center', duration: 1.6 }, 1.8)
-    .from('.home-services a', { y: 12, opacity: 0, duration: 0.9, stagger: 0.07 }, 2.0)
+    .from('.home-services li', { y: 12, opacity: 0, duration: 0.9, stagger: 0.07 }, 2.0)
     .from('.home-intro > *', { y: 16, opacity: 0, duration: 1, stagger: 0.12 }, 1.9);
 
   // Gentle depth: the photo stack follows the pointer on devices that have one
